@@ -163,7 +163,7 @@ const INSTALL_TABS = {
       },
       {
         title: 'Configure & install dependencies',
-        detail: 'No Supabase account or hosted backend is needed — leaving Supabase keys blank uses local disk storage in server/data/.',
+        detail: 'Copy the env template and install packages for both the app and API.',
         command: 'cp .env.example server/.env && npm run install:all',
       },
       {
@@ -197,8 +197,8 @@ const INSTALL_TABS = {
 
 const FAQS = [
   {
-    q: 'Do I need a hosted backend, server, or Supabase account?',
-    a: 'No. Campus Cue runs 100% locally on your own laptop. If you leave Supabase credentials blank, it automatically persists real emails, edits, reminders, digests, and attachments in a local server/data/ folder on your machine.',
+    q: 'How does Campus Cue run without a separate server?',
+    a: 'Everything runs directly on your laptop. Emails, edits, reminders, digests, and attachments are saved locally in server/data/ — no account or database setup required.',
   },
   {
     q: 'Do I need a Gemini API key for it to work?',
@@ -255,9 +255,6 @@ export default function App() {
     setToast(`Downloading ${label}… Check your Downloads folder.`);
     setTimeout(() => setToast(null), 4200);
   };
-
-  const osLabel =
-    detectedOs === 'windows' ? 'Windows' : detectedOs === 'linux' ? 'Linux' : 'macOS';
 
   const currentInstall = INSTALL_TABS[activeTab];
 
@@ -345,7 +342,7 @@ export default function App() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-card border border-cream-border text-xs font-medium text-ink-muted shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                <span>Built for coNSTruct Hackathon &middot; Runs 100% locally</span>
+                <span>Built for coNSTruct Hackathon &middot; Open Source</span>
               </div>
 
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-ink leading-[1.08]">
@@ -356,9 +353,9 @@ export default function App() {
               </h1>
 
               <p className="text-base sm:text-lg text-ink-muted max-w-xl leading-relaxed">
-                Download <strong>Campus Cue (clg.inbox)</strong> and run it privately on your
-                laptop — zero hosted backend, zero cloud account, zero tracking. Surface urgent
-                notices, extract deadlines, and read one crisp daily briefing.
+                AI-powered email assistant for university students. Cut through noisy campus
+                mail, surface urgent notices, track deadlines, and start every day with one crisp
+                briefing.
               </p>
 
               {/* Download Action Buttons */}
@@ -369,8 +366,8 @@ export default function App() {
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-forest hover:bg-forest-hover text-[#F1EBDD] font-medium text-sm sm:text-base transition-all shadow-editorial group"
                 >
                   <ArrowDownToLine className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-                  <span>Download for {osLabel}</span>
-                  <span className="text-xs opacity-75 font-mono">218 KB</span>
+                  <span>Download Campus Cue</span>
+                  <span className="text-xs opacity-75 font-mono">.zip</span>
                 </button>
 
                 <button
@@ -387,11 +384,11 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-muted pt-1">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-forest" />
-                  No hosted backend required
+                  Works on macOS, Windows &amp; Linux
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-forest" />
-                  1-click launchers for macOS &amp; Windows
+                  1-click launchers included
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-forest" />
@@ -469,10 +466,10 @@ export default function App() {
           {/* 3. Trust / Highlights Strip */}
           <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { value: '100% Local', label: 'No hosted backend needed' },
-              { value: '218 KB', label: 'Tiny direct zip download' },
+              { value: 'Private', label: 'Data stays on your machine' },
+              { value: '218 KB', label: 'Lightweight zip download' },
               { value: '36 / 36', label: 'College email test checks' },
-              { value: 'AES-256', label: 'Encrypted local credentials' },
+              { value: 'AES-256', label: 'Encrypted credentials' },
             ].map((stat) => (
               <div
                 key={stat.value}
