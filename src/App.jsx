@@ -210,7 +210,7 @@ const FAQS = [
   },
   {
     q: 'Where is my email data stored?',
-    a: 'Strictly on your computer in server/data/. Any stored OAuth or IMAP credentials are encrypted locally using AES-256-GCM. Nothing is sent to a Campus Cue cloud server because there isn’t one.',
+    a: 'On your own device in server/data/, with saved OAuth or IMAP credentials encrypted using AES-256-GCM.',
   },
   {
     q: 'Is Campus Cue free and open source?',
@@ -449,9 +449,9 @@ export default function App() {
                   <div className="p-3 rounded-xl bg-forest text-[#F1EBDD] flex items-center justify-between gap-2 text-xs">
                     <span className="flex items-center gap-2 font-medium">
                       <Lock className="w-3.5 h-3.5 text-gold shrink-0" />
-                      <span>Stored locally in server/data/ &middot; zero cloud</span>
+                      <span>Works with any college inbox, even without OAuth</span>
                     </span>
-                    <span className="text-[10px] font-mono text-gold shrink-0">AES-256</span>
+                    <Mail className="w-3.5 h-3.5 text-gold shrink-0" />
                   </div>
                 </div>
 
@@ -643,9 +643,8 @@ export default function App() {
                 Your inbox never leaves your laptop
               </h3>
               <p className="text-sm text-ink-muted leading-relaxed">
-                Because Campus Cue runs locally, there’s no third-party database storing your
-                notices or attendance emails. Real emails stay in <code>server/data/</code>, and any
-                saved IMAP/OAuth tokens are encrypted with <strong>AES-256-GCM</strong>.
+                Emails stay private on your machine in <code>server/data/</code>, and saved
+                IMAP/OAuth credentials are encrypted with <strong>AES-256-GCM</strong>.
               </p>
             </div>
 
